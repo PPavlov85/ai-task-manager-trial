@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Input Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        label { margin-right: 10px; }
+        #result { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Number Input Calculator</h1>
+    <div>
+        <label for="number1">Number 1:</label>
+        <input type="number" id="number1">
+    </div>
+    <div>
+        <label for="number2">Number 2:</label>
+        <input type="number" id="number2">
+    </div>
+    <button id="calculate">Calculate</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('calculate').addEventListener('click', function() {
+            const num1 = parseFloat(document.getElementById('number1').value);
+            const num2 = parseFloat(document.getElementById('number2').value);
+            const sum = num1 + num2;
+            document.getElementById('result').innerText = 'Result: ' + sum;
+        });
+    </script>
+</body>
+</html>
