@@ -24,12 +24,20 @@
     <div id="result"></div>
 
     <script>
-        document.getElementById('calculate').addEventListener('click', function() {
-            const num1 = parseFloat(document.getElementById('number1').value);
-            const num2 = parseFloat(document.getElementById('number2').value);
-            const sum = num1 + num2;
-            document.getElementById('result').innerText = 'Result: ' + sum;
-        });
+        const firstInput = document.getElementById('number1');
+        const secondInput = document.getElementById('number2');
+        const result = document.getElementById('result');
+
+        function add(first, second) {
+            return first + second;
+        }
+
+        function calculateSum() {
+            const sum = add(firstInput.valueAsNumber, secondInput.valueAsNumber);
+            result.textContent = 'Result: ' + sum;
+        }
+
+        document.getElementById('calculate').addEventListener('click', calculateSum);
     </script>
 </body>
 </html>
