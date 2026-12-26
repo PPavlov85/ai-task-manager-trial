@@ -32,9 +32,23 @@
             return first + second;
         }
 
+        function showError(message) {
+            result.textContent = message;
+        }
+
+        function validateInputs() {
+            if (isNaN(firstInput.value) || isNaN(secondInput.value) || firstInput.value.trim() === '' || secondInput.value.trim() === '') {
+                showError('Invalid input. Please enter a number.');
+                return false;
+            }
+            return true;
+        }
+
         function calculateSum() {
-            const sum = add(firstInput.valueAsNumber, secondInput.valueAsNumber);
-            result.textContent = 'Result: ' + sum;
+            if (validateInputs()) {
+                const sum = add(firstInput.valueAsNumber, secondInput.valueAsNumber);
+                result.textContent = 'Result: ' + sum;
+            }
         }
 
         document.getElementById('calculate').addEventListener('click', calculateSum);
