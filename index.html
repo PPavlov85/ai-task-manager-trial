@@ -24,18 +24,22 @@
     <div id="result"></div>
 
     <script>
+        // Get elements from the DOM
         const firstInput = document.getElementById('number1');
         const secondInput = document.getElementById('number2');
         const result = document.getElementById('result');
 
+        // Function to add two numbers
         function add(first, second) {
             return first + second;
         }
 
+        // Function to show error messages
         function showError(message) {
             result.textContent = message;
         }
 
+        // Function to validate user inputs
         function validateInputs() {
             if (isNaN(firstInput.value) || isNaN(secondInput.value) || firstInput.value.trim() === '' || secondInput.value.trim() === '') {
                 showError('Invalid input. Please enter a number.');
@@ -44,6 +48,7 @@
             return true;
         }
 
+        // Function to calculate the sum of two numbers
         function calculateSum() {
             if (validateInputs()) {
                 const sum = add(firstInput.valueAsNumber, secondInput.valueAsNumber);
@@ -51,6 +56,7 @@
             }
         }
 
+        // Event listener for the calculate button
         document.getElementById('calculate').addEventListener('click', calculateSum);
     </script>
 </body>
