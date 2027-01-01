@@ -29,11 +29,6 @@
         const secondInput = document.getElementById('number2');
         const result = document.getElementById('result');
 
-        // Function to add two numbers
-        function add(first, second) {
-            return first + second;
-        }
-
         // Function to show error messages
         function showError(message) {
             result.textContent = message;
@@ -51,8 +46,27 @@
         // Function to calculate the sum of two numbers
         function calculateSum() {
             if (validateInputs()) {
-                const sum = add(firstInput.valueAsNumber, secondInput.valueAsNumber);
-                result.textContent = 'Result: ' + sum;
+                const a = firstInput.valueAsNumber;
+                const b = secondInput.valueAsNumber;
+                fetch('/api/sum', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ a, b })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok ' + response.statusText);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    result.textContent = 'Result: ' + data.sum;
+                })
+                .catch(error => {
+                    showError('Error: ' + error.message);
+                });
             }
         }
 
